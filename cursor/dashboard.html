@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Sayfa - Site İstek & Şikayet Yönetim Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Site Yönetim</span>
+            </div>
+            <div class="nav-user">
+                <span class="user-name" id="userName">Kullanıcı</span>
+                <span class="user-role" id="userRole">Site Sakini</span>
+                <button class="btn-logout" id="logoutBtn">Çıkış</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Hoş Geldiniz, <span id="welcomeName">Kullanıcı</span></h1>
+            <p class="subtitle">Talep ve şikayetlerinizi buradan yönetebilirsiniz</p>
+        </div>
+
+        <div class="dashboard-actions">
+            <button class="action-card primary" id="newComplaintBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Yeni Şikayet Oluştur</span>
+            </button>
+            <button class="action-card" id="myComplaintsBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Şikayetlerim</span>
+            </button>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+            <!-- İstatistikler buraya eklenecek -->
+        </div>
+
+        <div class="complaints-section">
+            <div class="section-header">
+                <h2>Şikayetlerim</h2>
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">Tümü</option>
+                    <option value="Open">Yeni</option>
+                    <option value="Assigned">Atandı</option>
+                    <option value="In_Progress">İşlemde</option>
+                    <option value="Pending">Beklemede</option>
+                    <option value="Resolved">Çözüldü</option>
+                    <option value="Closed">Kapatıldı</option>
+                </select>
+            </div>
+            <div class="complaints-list" id="complaintsList">
+                <!-- Şikayetler buraya eklenecek -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Şikayet Oluşturma Modal -->
+    <div class="modal" id="complaintModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Yeni Şikayet Oluştur</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="complaintForm" class="complaint-form">
+                <div class="form-group">
+                    <label for="complaintCategory">Kategori <span class="required">*</span></label>
+                    <select id="complaintCategory" name="category" required>
+                        <option value="">Kategori seçiniz</option>
+                        <option value="Elektrik">Elektrik</option>
+                        <option value="Su">Su</option>
+                        <option value="Temizlik">Temizlik</option>
+                        <option value="Güvenlik">Güvenlik</option>
+                        <option value="Gürültü">Gürültü</option>
+                        <option value="Asansör">Asansör</option>
+                        <option value="Öneri/İstek">Öneri/İstek</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintTitle">Başlık <span class="required">*</span></label>
+                    <input type="text" id="complaintTitle" name="title" placeholder="Örn: B Blok Asansör Arızası" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintDescription">Açıklama <span class="required">*</span></label>
+                    <textarea id="complaintDescription" name="description" rows="5" placeholder="Şikayetinizi detaylı bir şekilde açıklayın..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintPriority">Öncelik</label>
+                    <select id="complaintPriority" name="priority">
+                        <option value="Low">Düşük</option>
+                        <option value="Medium" selected>Orta</option>
+                        <option value="High">Yüksek</option>
+                        <option value="Critical">Kritik</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintLocation">Konum</label>
+                    <div class="location-group">
+                        <select id="complaintBlock" name="block">
+                            <option value="">Blok seçiniz</option>
+                            <option value="A Blok">A Blok</option>
+                            <option value="B Blok">B Blok</option>
+                            <option value="C Blok">C Blok</option>
+                            <option value="Manolya Apt">Manolya Apt</option>
+                        </select>
+                        <input type="text" id="complaintApartment" name="apartment" placeholder="Daire No (örn: 12)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintPhoto">Fotoğraf Ekle (Opsiyonel)</label>
+                    <div class="file-upload">
+                        <input type="file" id="complaintPhoto" name="photo" accept="image/*">
+                        <label for="complaintPhoto" class="file-label">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M17 8L12 3M12 3L7 8M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Fotoğraf Seç</span>
+                        </label>
+                        <div id="photoPreview" class="photo-preview"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelComplaint">İptal</button>
+                    <button type="submit" class="btn btn-primary">Şikayeti Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
